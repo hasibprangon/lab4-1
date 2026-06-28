@@ -1,0 +1,86 @@
+abstract class Employee
+{
+    protected double basicSalary;
+    protected double allowance;
+
+    Employee(double basicSalary, double allowance)
+    {
+        this.basicSalary = basicSalary;
+        this.allowance = allowance;
+    }
+
+    abstract double getSalary();
+}
+
+class Manager extends Employee
+{
+    Manager()
+    {
+        super(60000, 15000);
+    }
+
+    double getSalary()
+    {
+        return basicSalary + allowance;
+    }
+}
+
+class Developer extends Employee
+{
+    Developer()
+    {
+        super(50000, 10000);
+    }
+
+    double getSalary()
+    {
+        return basicSalary + allowance;
+    }
+}
+
+class Accountant extends Employee
+{
+    Accountant()
+    {
+        super(40000, 8000);
+    }
+
+    double getSalary()
+    {
+        return basicSalary + allowance;
+    }
+}
+
+class EmployeeFactory
+{
+    public Employee createEmployee(String type)
+    {
+        if(type.equalsIgnoreCase("Manager"))
+            return new Manager();
+
+        else if(type.equalsIgnoreCase("Developer"))
+            return new Developer();
+
+        else if(type.equalsIgnoreCase("Accountant"))
+            return new Accountant();
+
+        else
+            return null;
+    }
+}
+
+public class Problem1
+{
+    public static void main(String[] args)
+    {
+        EmployeeFactory factory = new EmployeeFactory();
+
+        Employee e1 = factory.createEmployee("Manager");
+        Employee e2 = factory.createEmployee("Developer");
+        Employee e3 = factory.createEmployee("Accountant");
+
+        System.out.println("Manager Salary: " + e1.getSalary());
+        System.out.println("Developer Salary: " + e2.getSalary());
+        System.out.println("Accountant Salary: " + e3.getSalary());
+    }
+}
